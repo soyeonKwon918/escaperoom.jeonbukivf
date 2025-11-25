@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>방탈출 게임</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body {
+      margin: 0; height: 100vh; display: flex; align-items: center;
+      justify-content: center; background: #111827; color: #e5e7eb;
+    }
+    .container {
+      width: 100%; max-width: 480px; padding: 24px 20px 28px;
+      background: #020617; border-radius: 18px; border: 1px solid #1f2937;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 18px; }
+    .stage { display: none; animation: fadeIn 0.25s ease-out; }
+    .stage.active { display: block; }
+    .stage-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .stage-desc { font-size: 13px; color: #d1d5db; line-height: 1.6;
+                  margin-bottom: 16px; white-space: pre-line; }
+    input[type="text"] {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid #374151; background: #020617;
+      color: #e5e7eb; font-size: 13px; outline: none;
+    }
+    input[type="text"]:focus { border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.4); }
+    button {
+      margin-top: 10px; width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: none; font-size: 14px; font-weight: 600;
+      cursor: pointer; background: #4f46e5; color: #e5e7eb;
+    }
+    button:hover { background: #4338ca; }
+    .message { margin-top: 8px; font-size: 12px; min-height: 16px; }
+    .message.error { color: #f97373; }
+    .message.success { color: #4ade80; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+<!-- 처음 시작 화면 -->
+<div class="stage active" id="start">
+  <div class="stage-title">방탈출 게임 시작</div>
+  <div class="stage-desc">
+이름을 입력하고 게임을 시작하세요.
+  </div>
+
+  <input type="text" id="playerName" />
+  <button onclick="startGame()">입장하기</button>
+
+  <div class="message" id="startMsg"></div>
+</div>
+
+
+    <h1>🔐 방탈출 게임</h1>
+    <div class="subtitle">정답을 입력하면 다음 문제로 넘어갑니다.</div>
+
+    <!-- ====== 1~12 단계 ====== -->
+
+    <!-- 1단계 -->
+    <div class="stage" id="stage1" data-answer="1107">
+      <div class="stage-title">Chapter1. 조정자의 죽음</div>
+      <div class="stage-desc">“Et dixit dominus… וירד יהוה לעיר ולמגדל…”
+
+“city” 
+“מגדל” 
+“caelum” 
+“himmel” 
+“urbi”
+“lingua” 
+
+말씀 구절을 쓰시오 (4숫자)</div>
+      <input type="text" id="answer1" />
+      <button onclick="checkAnswer('stage1','answer1','stage2','msg1')">확인</button>
+      <div class="message" id="msg1"></div>
+    </div>
+
+    <!-- 2단계 -->
+    <div class="stage" id="stage2" data-answer="10237">
+      <div class="stage-title">Chapter1. 조정자의 죽음</div>
+      <div class="stage-desc">
+하나님이 쉬신 날은 언제인가?
+
+야곱이 에서가 사백인을 거느리며 만날 때 그 자식들을 나누어 레아와 라헬과 여종들에게
+맡기었는데 이때 여종은 총 몇 명인가? 
+
+
+사람이 혼자 서면 쉽게 끊어진다.
+둘이 서면 더 버틴다.
+그러나 무엇으로 묶일 때
+쉽게 끊어지지 않는다.
+그 수를 적어라.
+
+
+양치기에서 왕이 된 자를 첫 번째로 삼아라.
+그의 아들은 평화를 지킨 자라 불렸다.
+그 뒤를 잇는 자들의 발걸음을 세어,
+'여호와는 저의 힘인 이'까지 이른 곳에서 맞이하리라. 
+
+각 해당하는 숫자를 키워드에 맞게 배열하시오.(5숫자)
+</div>
+      <input type="text" id="answer2" />
+      <button onclick="checkAnswer('stage2','answer2','stage3','msg2')">다음</button>
+      <div class="message" id="msg2"></div>
+    </div>
+
+    <!-- 3단계 -->
+    <div class="stage" id="stage3" data-answer="HB">
+      <div class="stage-title">Chapter1. 조정자의 죽음</div>
+      <div class="stage-desc">
+CCG-GAA-G = TTLS
+GGE-CGG-G = TB
+GEE-FDD = BS
+CCD-CFE = ?
+
+영어 두 글자
+</div>
+      <input type="text" id="answer3" />
+      <button onclick="checkAnswer('stage3','answer3','stage4','msg3')">다음</button>
+      <div class="message" id="msg3"></div>
+    </div>
+
+    <!-- 4단계 -->
+    <div class="stage" id="stage4" data-answer="4536">
+      <div class="stage-title">Chapter1. 조정자의 죽음</div>
+      <div class="stage-desc">
+1) “광야에서 소리가 외친다. 그러나 그 소리는 누구의 이름인지 말하지 않는다.”
+2) “곧 세상에 비추는 참빛이 있다.”
+3) “하늘이여 들으라 땅이여 귀를 기울이라”
+4) “바람이 임의로 불매 네가 그 소리를 들어도 어디서 오며 어디로 가는지 알지 못한다”
+
+4숫자</div>
+      <input type="text" id="answer4" />
+      <button onclick="checkAnswer('stage4','answer4','stage5','msg4')">다음</button>
+      <div class="message" id="msg4"></div>
+    </div>
+
+    <!-- 5단계 -->
+    <div class="stage" id="stage5" data-answer="712TASTE">
+      <div class="stage-title">Chapter2. 보물을 향해</div>
+      <div class="stage-desc">
+MEME = 010
+WHEAT = 012
+ROAD = ?
+
+1=RING
+10=COMB
+3=? 
+
+ROAD+ 3 = ?
+
+각각의 답을 붙이시오.
+</div>
+      <input type="text" id="answer5" />
+      <button onclick="checkAnswer('stage5','answer5','stage6','msg5')">다음</button>
+      <div class="message" id="msg5"></div>
+    </div>
+
+    <!-- 6단계 -->
+    <div class="stage" id="stage6" data-answer="141015">
+      <div class="stage-title">Chapter2. 보물을 향해</div>
+      <div class="stage-desc">암호문을 해독해 4명의 특정 왕의 통치 순번을 찾아,
+그 순번을 이어 붙인 ‘6자리 숫자’를 입력해야 한다.
+암호문 A
+“나는 스스로 왕이 아니었으나
+왕을 세우는 데 결정적이었고,
+이스라엘의 어느 왕보다 먼저 불렸다.”
+암호문 B
+“나의 통치는 시작부터 예언된 재앙의 씨앗이었다.
+나는 ‘지혜’의 아들이었으나
+나 자신은 어리석음의 대명사가 되었고,
+내 시대는 북과 남을 가르는 칼날이 되었다.”
+암호문 C
+“나는 남왕국의 왕이다.
+연대기에서 나의 나이는 서로 다르게 기록되었으나
+둘 중 어느 것도 틀리진 않았다.
+나의 시대에 성전은 문둥병 환자처럼 취급받았다.”
+암호문 D
+“나는 왕이었으나 왕답지 못했다.
+단 하루도 하나님 보시기에 정직하다는 말을 듣지 못했고, 나의 아버지도 그러했다.
+그러나 나의 아들 시대에만큼은 남유다의 가장 큰 개혁이 일어났다.”
+
+족보 파편
+( … ) → ○ → ● → ▲ → ■
+네 자리의 열쇠는
+이 네 도형이 가리키는 왕들의 ‘통치 순번’이다.”
+도형들은 순서대로 ○, ●, ▲, ■ 이다.
+암호문 A~D 가운데 각각 도형 하나씩 대응된다.</div>
+      <input type="text" id="answer6" />
+      <button onclick="checkAnswer('stage6','answer6','stage7','msg6')">다음</button>
+      <div class="message" id="msg6"></div>
+    </div>
+
+    <!-- 7단계 -->
+    <div class="stage" id="stage7" data-answer="agfbdce">
+      <div class="stage-title">Chapter2. 보물을 향해</div>
+      <div class="stage-desc">A: 빛
+
+B: 물
+
+C: 떡
+
+D: 불
+
+E: 길
+
+F: 포도주
+
+G: 나팔
+
+
+
+단서
+
+‘빛’은 ‘나팔’보다 앞이다.
+
+‘떡’은 ‘길’보다는 앞이지만 ‘불’보다는 뒤다.
+
+‘나팔’은 가장 앞도, 가장 뒤도 될 수 없다.
+
+‘불’은 ‘물’보다 뒤이다.
+
+‘포도주’는 ‘길’보다 앞이다.
+
+가장 마지막은 ‘빛’이 아니다.
+
+‘물’은 첫 번째일 수도 있으나 두 번째는 아니다.
+
+‘떡’과 ‘포도주’ 사이에는 정확히 두 단어가 있다.
+
+‘불’은 ‘나팔’ 바로 앞에 오지 않는다.
+
+‘길’은 ‘나팔’과 인접하지 않는다.
+
+‘물’과 ‘길’ 사이에는 최소 두 단어가 있어야 한다.
+
+‘포도주’와 ‘빛’은 서로 인접하지 않는다.
+
+가장 앞 단어는 ‘물’ 또는 ‘빛’이다.
+
+세 번째 자리에는 ‘떡’이 오지 않는다.
+
+
+문제
+
+A~G(빛, 물, 떡, 불, 길, 포도주, 나팔)의 순서를 1→7로 완성하라.
+</div>
+      <input type="text" id="answer7" />
+      <button onclick="checkAnswer('stage7','answer7','stage8','msg7')">다음</button>
+      <div class="message" id="msg7"></div>
+    </div>
+
+    <!-- 8단계 -->
+    <div class="stage" id="stage8" data-answer="yellow">
+      <div class="stage-title">Chapter2. 보물을 향해</div>
+      <div class="stage-desc">그 기름진 골짜기 꼭대기에 있는 
+그 영화의 쇠잔해 가는 □이 
+여름 전에 처음 익은 무화과와 같으리니 
+보는 자가 그것을 보고 얼른 따서 먹으리로다
+
+또 그리스도께서 너희 안에 계시면 
+몸은 죄로 인하여 죽은 것이나 
+영은 □를 인하여 산 것이니라 
+
+각각 그 마음에 정한대로 할 것이요 
+인□함으로나 억지로 하지 말지니 
+하나님은 즐겨내는 자를 사랑하시느니라 
+
+□□□?
+
+That does not keep me from having a terrible need of - 
+shall I say the word - religion. 
+Then I go out at night to paint the stars.
+
+The town does not exist
+except where one black-haired tree slips
+up like a drowned woman into the hot sky.
+The town is silent. The night boils with eleven stars.
+Oh starry starry night! This is how
+I want to die.
+(영어 6글자)
+</div>
+      <input type="text" id="answer8" />
+      <button onclick="checkAnswer('stage8','answer8','stage9','msg8')">다음</button>
+      <div class="message" id="msg8"></div>
+    </div>
+
+    <!-- 9단계 -->
+    <div class="stage" id="stage9" data-answer="3">
+      <div class="stage-title">Chapter3. 누가 승자인가</div>
+      <div class="stage-desc">
+6193759 = 3
+4724940 = 2
+1547221 = 0
+3629491 = ? </div>
+      <input type="text" id="answer9" />
+      <button onclick="checkAnswer('stage9','answer9','stage10','msg9')">다음</button>
+      <div class="message" id="msg9"></div>
+    </div>
+
+    <!-- 10단계 -->
+    <div class="stage" id="stage10" data-answer="시편 119편 105절">
+      <div class="stage-title">Final</div>
+      <div class="stage-desc">“책 전체를 따라 걸으라.
+답은 오래된 노래 속에 있다.”
+
+“밤길을 걷는 자여,
+네 눈이 아니라
+네 발 앞을 먼저 비추어 보라.
+
+손에 쥔 작은 빛이
+네 발을 인도하는 동안,
+길은 스스로 모습을 드러낸다.”
+
+"빛이 오면
+산 너머에 드러나니
+노래하는 자여, 기다림을 잊지 말라"
+
+
+
+
+</div>
+      <input type="text" id="answer10" />
+      <button onclick="checkAnswer('stage10','answer10','final','msg10')">다음</button>
+      <div class="message" id="msg10"></div>
+    </div>
+
+
+    <!-- 최종 -->
+    <div class="stage" id="final">
+      <div class="stage-title">🎉 탈출 성공!</div>
+      <div class="stage-desc">
+축하합니다!  
+모든 문제를 해결했습니다 🎊  
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+let failCount = 0;      // 틀린 횟수
+let timerStarted = false;  // 타이머 중복 방지
+let timeLimit = 180;    // 3분 = 180초
+let limitTimerInterval; // 타이머 저장
+
+function startTimeLimit() {
+  if (timerStarted) return;
+  timerStarted = true;
+
+  const timerBox = document.createElement("div");
+  timerBox.id = "limitTimer";
+  timerBox.style.position = "fixed";
+  timerBox.style.top = "10px";
+  timerBox.style.left = "50%";
+  timerBox.style.transform = "translateX(-50%)";
+  timerBox.style.background = "#b91c1c";
+  timerBox.style.color = "white";
+  timerBox.style.padding = "8px 14px";
+  timerBox.style.borderRadius = "8px";
+  timerBox.style.fontSize = "14px";
+  timerBox.style.fontWeight = "600";
+  document.body.appendChild(timerBox);
+
+  limitTimerInterval = setInterval(() => {
+    document.getElementById("limitTimer").textContent =
+      `벌칙 타이머: ${timeLimit}초`;
+    timeLimit--;
+
+function lockInputs() {
+  const inputs = document.querySelectorAll("input[type='text']");
+  inputs.forEach(i => i.disabled = true);
+
+  const buttons = document.querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+}
+
+
+    if (timeLimit < 0) {
+      clearInterval(limitTimerInterval);
+      lockInputs(); // 🔥 입력 막기
+      document.getElementById("limitTimer").textContent =
+        "벌칙 적용됨: 입력 불가";
+    }
+  }, 1000);
+}
+
+  function startGame() {
+    const nameInput = document.getElementById("playerName");
+    const msg = document.getElementById("startMsg");
+
+    if (!nameInput.value.trim()) {
+      msg.textContent = "이름을 입력해 주세요.";
+      msg.className = "message error";
+      return;
+    }
+
+    window.playerName = nameInput.value.trim();
+
+    document.getElementById("start").classList.remove("active");
+    document.getElementById("stage1").classList.add("active");
+  }
+
+
+    function checkAnswer(stageId, inputId, nextStageId, msgId) {
+      const stage = document.getElementById(stageId);
+      const input = document.getElementById(inputId);
+      const msg = document.getElementById(msgId);
+      const correct = (stage.dataset.answer || "").trim().toLowerCase();
+      const user = (input.value || "").trim().toLowerCase();
+
+      if (!user) {
+        msg.textContent = "정답을 입력해 주세요.";
+        msg.className = "message error";
+        return;
+      }
+
+      if (user === correct) {
+        msg.textContent = "정답입니다!";
+        msg.className = "message success";
+
+        setTimeout(() => {
+          stage.classList.remove("active");
+          const next = document.getElementById(nextStageId);
+          if (next) next.classList.add("active");
+          input.value = "";
+          msg.textContent = "";
+        }, 500);
+      } else {
+        msg.textContent = "틀렸습니다. 다시 시도해 주세요.";
+        msg.className = "message error"; 
+failCount++;
+if (failCount >= 5 && !timerStarted) {
+        startTimeLimit();  // 
+    }
+      }
+    }
+
+ </script>
+</body>
+</html>
